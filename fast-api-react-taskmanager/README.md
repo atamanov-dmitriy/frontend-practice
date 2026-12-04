@@ -8,6 +8,8 @@ docker compose -f docker-compose.yml up -d
 > Перед запуском убедитесь, что порты `8080` и `8000` свободны
 > Если система Window или MacOS, то нужно открыть Docker Desktop
 
+### Документация для бэкенда находится по адресу
+`http://localhost:8000/docs/`
 
 ### Конфигурация fetcher для useSWR
 
