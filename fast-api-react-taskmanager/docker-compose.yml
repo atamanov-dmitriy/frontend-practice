@@ -9,11 +9,11 @@ services:
       - PYTHONUNBUFFERED=1
 
   frontend:
-    build: ./frontend
+    build: ./demo-frontend
     ports:
       - "8080:8080"
     volumes:
-      - ./frontend:/app
+      - ./demo-frontend:/app
       - /app/node_modules
     environment:
       - WATCHPACK_POLLING=true
