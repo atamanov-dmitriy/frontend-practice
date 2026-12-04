@@ -17,10 +17,14 @@ docker compose -f docker-compose.yml up -d
 ### После запуска проекта документация для бэкенда доступна по адресу
 `http://localhost:8000/docs/`
 
-### Конфигурация fetcher для useSWR
+### Взаимодействие с бэкендом
+Взаимодействовать можно с помощью библиотеки _SWR_<br>
+**Установка:** `npm install swr --save --save-exact`
+
+#### Конфигурация fetcher для useSWR
 ```javascript
 const BASE_URL = 'http://localhost:8000/api/v1/';
-const AUTHORIZATION = 'Basic 789';
+const AUTHORIZATION = '';
 
 const fetcher = async (pathname: string) => {
   const response = await fetch(`${BASE_URL}${pathname}`, {
@@ -39,16 +43,21 @@ const fetcher = async (pathname: string) => {
   return response.json();
 };
 
-async function sendRequest(url, { arg }) {
-  return fetch(`${BASE_URL}/${url}`, {
-    method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: AUTHORIZATION,
-    },
-    body: JSON.stringify(arg),
-  }).then((res) => res.json());
-}
+export { fetcher };
+```
 
-export { fetcher, sendRequest };
+#### SWRProvider
+```javascript
+import { SWRConfig } from 'swr'
+
+<SWRConfig value={{ fetcher }}>
+  ...
+</SWRConfig>
+```
+
+#### Получение данных в компоненте
+```javascript
+import useSWR from 'swr';
+
+const { data } = useSWR('tasks')
 ```
